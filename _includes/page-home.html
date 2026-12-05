@@ -32,18 +32,32 @@
 </div>
 
 <style>
-  .slf-flip { display: inline-block; perspective: 1400px; }
-  .slf-flip-inner { position: relative; display: block; transform-style: preserve-3d; transition: transform 0.8s ease; }
-  .slf-flip.flipped .slf-flip-inner { transform: rotateY(180deg); }
+  /* Stack the book and the button vertically */
+  .slf-promo-visual { flex-direction: column; align-items: center; justify-content: center; }
+
+  /* Fix the book's size and shape so it can't stretch */
+  .slf-flip { display: block; flex: none; width: min(340px, 70vw); aspect-ratio: 1307 / 2000; perspective: 1400px; }
+
+  /* Tilt the whole book, so the front and back match */
+  .slf-flip-inner { position: relative; display: block; width: 100%; height: 100%;
+    transform-style: preserve-3d; transform: rotateY(-12deg); transition: transform 0.8s ease; }
+  .slf-flip.flipped .slf-flip-inner { transform: rotateY(168deg); }
+
+  /* Front and back covers fill the same box */
+  .slf-flip-front { display: block; width: 100%; height: 100%; }
+  .slf-flip .slf-cover-large, .slf-flip-back { display: block; width: 100%; height: 100%; max-width: none;
+    margin: 0; object-fit: cover; box-shadow: 0 25px 60px rgba(0,0,0,.55); }
+  .slf-flip .slf-cover-large { transform: none; }
   .slf-flip-front, .slf-flip-back { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-  .slf-flip-front { display: block; }
+  .slf-flip-back { position: absolute; inset: 0; transform: rotateY(180deg); pointer-events: none; }
   .slf-flip.flipped .slf-flip-front { pointer-events: none; }
-  .slf-flip-back { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    transform: rotateY(180deg); pointer-events: none; box-shadow: 0 25px 60px rgba(0,0,0,.55); }
-  .slf-flip-btn { display: block; margin: 1.5rem auto 0; background: none; border: 1px solid rgba(255,255,255,.3);
+
+  /* Button */
+  .slf-flip-btn { display: block; margin: 2rem auto 0; background: none; border: 1px solid rgba(255,255,255,.3);
     color: #cfd6e4; padding: .6rem 1.2rem; font: inherit; font-size: .75rem; letter-spacing: .15em;
     text-transform: uppercase; cursor: pointer; }
   .slf-flip-btn:hover, .slf-flip-btn:focus-visible { border-color: #fff; color: #fff; }
+
   @media (prefers-reduced-motion: reduce) { .slf-flip-inner { transition: none; } }
 </style>
 
