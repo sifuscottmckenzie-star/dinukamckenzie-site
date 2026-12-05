@@ -31,11 +31,36 @@
   </div>
 </div>
 
+<style>
+  .slf-flip { display: inline-block; perspective: 1400px; }
+  .slf-flip-inner { position: relative; display: block; transform-style: preserve-3d; transition: transform 0.8s ease; }
+  .slf-flip.flipped .slf-flip-inner { transform: rotateY(180deg); }
+  .slf-flip-front, .slf-flip-back { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .slf-flip-front { display: block; }
+  .slf-flip.flipped .slf-flip-front { pointer-events: none; }
+  .slf-flip-back { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transform: rotateY(180deg); pointer-events: none; box-shadow: 0 25px 60px rgba(0,0,0,.55); }
+  .slf-flip-btn { display: block; margin: 1.5rem auto 0; background: none; border: 1px solid rgba(255,255,255,.3);
+    color: #cfd6e4; padding: .6rem 1.2rem; font: inherit; font-size: .75rem; letter-spacing: .15em;
+    text-transform: uppercase; cursor: pointer; }
+  .slf-flip-btn:hover, .slf-flip-btn:focus-visible { border-color: #fff; color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .slf-flip-inner { transition: none; } }
+</style>
+
 <section class="slf-promo">
   <div class="slf-promo-visual">
-  <a href="{{ '/books/' | relative_url }}#book-slf" style="cursor:pointer;">
-  <img class="slf-cover-large" src="{{ '/images/slf-cover.jpg' | relative_url }}" alt="Cover image of the book She Lied First by Dinuka McKenzie which features two women's faces turned away from each other spotlighted in turquoise and pink. The title is shown in yellow and there is a tear down the middle of the page">
-</a>
+    <div class="slf-flip" id="slf-flip">
+      <div class="slf-flip-inner">
+        <a class="slf-flip-front" href="{{ '/books/' | relative_url }}#book-slf" style="cursor:pointer;">
+          <img class="slf-cover-large" src="{{ '/images/slf-cover.jpg' | relative_url }}" alt="Cover image of the book She Lied First by Dinuka McKenzie which features two women's faces turned away from each other spotlighted in turquoise and pink. The title is shown in yellow and there is a tear down the middle of the page">
+        </a>
+        <img class="slf-flip-back" src="{{ '/images/slf-back-cover.jpg' | relative_url }}" alt="Back cover of She Lied First by Dinuka McKenzie, with the blurb about sisters Devika and Kalyani sharing a flat while keeping terrible secrets, and praise from Cass Moriarty, Petronella McGovern and Allie Reynolds">
+      </div>
+    </div>
+    <button type="button" class="slf-flip-btn" aria-controls="slf-flip" aria-pressed="false"
+      onclick="var on=document.getElementById('slf-flip').classList.toggle('flipped');this.setAttribute('aria-pressed',on);this.textContent=on?'Show front cover':'Flip to see back cover';">
+      Flip to see back cover
+    </button>
   </div>
   <div class="slf-promo-content">
     <div class="slf-new-tag">New Release &#8212; 2026</div>
